@@ -1,0 +1,163 @@
+
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Life</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;
+ font-family:Arial,sans-serif;
+ background:#101827;
+ color:white;
+}
+header{
+ background:#673ab7;
+ padding:25px;
+ text-align:center;
+}
+header h1{margin:0;font-size:30px}
+header p{margin-bottom:0}
+.container{padding:18px}
+.card{
+ background:#202d42;
+ padding:18px;
+ margin:14px 0;
+ border-radius:14px;
+}
+h2{color:#d5baff}
+input,textarea{
+ width:100%;
+ padding:13px;
+ margin:8px 0;
+ border:0;
+ border-radius:8px;
+ font-size:16px;
+}
+button{
+ background:#8e5be8;
+ color:white;
+ border:0;
+ padding:12px 20px;
+ border-radius:8px;
+ font-size:16px;
+}
+.item{
+ background:#34445e;
+ padding:12px;
+ margin-top:10px;
+ border-radius:8px;
+}
+footer{
+ text-align:center;
+ padding:20px;
+ color:#aaa;
+}
+</style>
+</head>
+<body>
+
+<header>
+<h1>❤️ My Life</h1>
+<p>Welcome to My Personal World</p>
+</header>
+
+<div class="container">
+
+<div class="card">
+<h2>👤 My Profile</h2>
+<input id="name" placeholder="अपना नाम लिखें">
+<button onclick="saveName()">Save Name</button>
+<p id="welcome">Welcome to My Life!</p>
+</div>
+
+<div class="card">
+<h2>📖 My Diary</h2>
+<textarea id="diary" rows="4" placeholder="आज अपने दिन के बारे में लिखें..."></textarea>
+<button onclick="saveDiary()">Save Diary</button>
+<div id="diaryList"></div>
+</div>
+
+<div class="card">
+<h2>🎯 My Dreams</h2>
+<input id="dream" placeholder="अपना सपना लिखें">
+<button onclick="saveDream()">Save Dream</button>
+<div id="dreamList"></div>
+</div>
+
+<div class="card">
+<h2>🌟 My Life</h2>
+<p>यह आपकी अपनी निजी जगह है।</p>
+<p>अपने सपने लिखें, यादें संजोएं और आगे बढ़ें।</p>
+</div>
+
+</div>
+
+<footer>
+Made with ❤️ | My Life App
+</footer>
+
+<script>
+function saveName(){
+ let n=document.getElementById("name").value;
+ if(!n)return alert("अपना नाम लिखें");
+ localStorage.setItem("myName",n);
+ showName();
+}
+
+function showName(){
+ let n=localStorage.getItem("myName");
+ if(n){
+ document.getElementById("welcome").innerText="Welcome, "+n+"!";
+ document.getElementById("name").value=n;
+ }
+}
+
+function saveDiary(){
+ let d=document.getElementById("diary").value;
+ if(!d)return alert("पहले कुछ लिखें");
+ let arr=JSON.parse(localStorage.getItem("diaries")||"[]");
+ arr.unshift(d);
+ localStorage.setItem("diaries",JSON.stringify(arr));
+ document.getElementById("diary").value="";
+ showDiary();
+}
+
+function showDiary(){
+ let arr=JSON.parse(localStorage.getItem("diaries")||"[]");
+ document.getElementById("diaryList").innerHTML=
+ arr.map(x=>'<div class="item"></div>').join("");
+ let items=document.querySelectorAll("#diaryList .item");
+ arr.forEach((x,i)=>items[i].textContent=x);
+}
+
+function saveDream(){
+ let d=document.getElementById("dream").value;
+ if(!d)return alert("अपना सपना लिखें");
+ let arr=JSON.parse(localStorage.getItem("dreams")||"[]");
+ arr.push(d);
+ localStorage.setItem("dreams",JSON.stringify(arr));
+ document.getElementById("dream").value="";
+ showDream();
+}
+
+function showDream(){
+ let arr=JSON.parse(localStorage.getItem("dreams")||"[]");
+ document.getElementById("dreamList").innerHTML="";
+ arr.forEach(x=>{
+ let div=document.createElement("div");
+ div.className="item";
+ div.textContent="🌟 "+x;
+ document.getElementById("dreamList").appendChild(div);
+ });
+}
+
+showName();
+showDiary();
+showDream();
+</script>
+
+</body>
+</html>
